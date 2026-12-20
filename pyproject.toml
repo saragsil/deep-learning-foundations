@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deep-learning-foundations"
+version = "0.1.0.dev0"
+description = "Deep learning techniques implemented from scratch in NumPy, verified against PyTorch."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Intended Audience :: Education",
+]
+
+[project.optional-dependencies]
+# Reference framework used by the tests to check our gradients.
+torch = ["torch>=2.1"]
+notebooks = ["matplotlib>=3.7", "scikit-learn>=1.3", "sympy>=1.12", "ipykernel"]
+dev = [
+    "deep-learning-foundations[torch,notebooks]",
+    "pytest>=7",
+    "nbmake>=1.5",
+    "ruff>=0.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
