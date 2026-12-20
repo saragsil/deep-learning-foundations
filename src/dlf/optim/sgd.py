@@ -27,16 +27,15 @@ class SGD(Optimizer):
         nesterov: bool = False,
         weight_decay: float = 0.0,
     ) -> None:
-        super().__init__(params, lr)
+        super().__init__(params, lr, weight_decay)
+        if not 0.0 <= momentum < 1.0:
+            raise ValueError(f"momentum must be in [0, 1), got {momentum}")
         if nesterov and momentum <= 0:
             raise ValueError("Nesterov momentum needs momentum > 0")
         self.momentum = momentum
         self.nesterov = nesterov
-        self.weight_decay = weight_decay
 
     def _update(self, param: Tensor, grad: np.ndarray, state: dict[str, Any]) -> None:
-        if self.weight_decay:
-            grad = grad + self.weight_decay * param.data
         if self.momentum:
             velocity = state.get("velocity")
             velocity = grad.copy() if velocity is None else self.momentum * velocity + grad

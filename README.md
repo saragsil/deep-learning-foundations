@@ -23,7 +23,8 @@ src/dlf/
 ├── activations.py  linear, sigmoid, tanh, ReLU, softmax, log-softmax
 ├── losses.py       binary cross-entropy, cross-entropy, mean squared error
 ├── init.py         Xavier/Glorot and He initialization
-├── optim/          optimizer base and SGD (momentum, Nesterov)
+├── optim/          SGD (momentum, Nesterov), Adagrad, RMSprop, Adadelta, Adam, Rprop,
+│                   Equilibrated SGD, and learning-rate schedules
 └── data.py         toy datasets and mini-batching
 notebooks/          one notebook per chapter: idea → from scratch → check against PyTorch
 tests/              gradient checks against finite differences and torch.autograd
@@ -39,7 +40,7 @@ tests/              gradient checks against finite differences and torch.autogra
 | 5 | Convolutional networks: convolution, pooling, variants | `dlf.layers.Conv2D`, `MaxPool2D` | ⬜ v0.3 |
 | 6 | Recurrent networks: BPTT, bidirectional, clipping, LSTM | `dlf.layers.RNN`, `LSTM` | ⬜ v0.4 |
 | 7 | High-level APIs (the book uses Keras 1.x) | Keras 3 port of the examples | ⬜ v0.5 |
-| 8 | SGD and its variants, training tricks | `dlf.optim`: Adagrad, RMSProp, Adadelta, Adam, Rprop, schedules | 🟡 SGD done, rest v0.2 |
+| 8 | SGD and its variants, training tricks | `dlf.optim`, `notebooks/08_optimizers.ipynb` | 🟡 optimizers and schedules done, training tricks next |
 | 9 | Automatic differentiation: numerical, symbolic, forward, reverse | `dlf.autodiff` | 🟡 engine done, notebook planned |
 | 10 | GPU computation | CPU vs. GPU benchmarks (CuPy / PyTorch CUDA) | ⬜ v0.5 |
 
@@ -80,7 +81,8 @@ print(x.grad)  # [2. 4. 6.]
 ## Roadmap
 
 - **v0.1** — Chapters 2–3, autodiff engine, SGD
-- **v0.2** — Chapter 8: every optimizer from scratch, learning-rate schedules, training tricks
+- **v0.2** — Chapter 8: every optimizer from scratch and learning-rate schedules (done); training
+  tricks: batch normalization, early stopping, gradient noise, a Hogwild simulation (next)
 - **v0.3** — Chapter 5: convolution (im2col), pooling, LeNet-style MNIST model
 - **v0.4** — Chapter 6: RNN, bidirectional RNN, gradient clipping, LSTM, character-level model
 - **v0.5** — Chapters 4, 7, 9, 10 notebooks: JAX/PyTorch graphs, Keras 3 port, autodiff modes, GPU
